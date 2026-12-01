@@ -3,7 +3,7 @@ package net.just_s;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mrbysco.armorposer.Reference;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.loader.api.FabricLoader;
 import net.just_s.camera.ArmorStandCamera;
 import net.just_s.camera.AstralProjectionCamera;
@@ -21,8 +21,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.level.storage.TagValueOutput;
-import net.xolt.freecam.Freecam;
-import org.lwjgl.glfw.GLFW;
 
 public class PossessiveKeyMappings {
     private static KeyMapping possessKeyMapping;
@@ -35,26 +33,26 @@ public class PossessiveKeyMappings {
     );
 
     public static void registerModKeyMappings() {
-        possessKeyMapping = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+        possessKeyMapping = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.possessive.possess", // The translation key of the keybinding's name
-                InputConstants.Type.KEYSYM, // The type of the keybinding, KEYSYM for keyboard, MOUSE for mouse.
-                GLFW.GLFW_KEY_R, // The keycode of the key
+                InputConstants.Type.KEYBOARD, // The type of the keybinding, KEYSYM for keyboard, MOUSE for mouse.
+                InputConstants.KEY_R, // The keycode of the key
                 posessiveCategory // The translation key of the keybinding's category.
         ));
         ClientTickEvents.END_CLIENT_TICK.register(PossessiveKeyMappings::possessKeyPress);
 
-        savePoseKeyMapping = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+        savePoseKeyMapping = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.possessive.save_pose",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_LEFT_BRACKET,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_LBRACKET,
                 posessiveCategory
         ));
         ClientTickEvents.END_CLIENT_TICK.register(PossessiveKeyMappings::savePoseKeyPress);
 
-        loadPoseKeyMapping = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+        loadPoseKeyMapping = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.possessive.load_pose",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_BRACKET,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_RBRACKET,
                 posessiveCategory
         ));
         ClientTickEvents.END_CLIENT_TICK.register(PossessiveKeyMappings::loadPoseKeyPress);
@@ -72,7 +70,7 @@ public class PossessiveKeyMappings {
                     return;
                 }
                 // Forbid astral projecting while in the Freecam
-                if (FabricLoader.getInstance().isModLoaded("freecam") && Freecam.isEnabled()) {
+                if (isFreecamEnabled()) {
                     return;
                 }
                 PossessiveModClient.cameraHandler.enableCamera(
@@ -126,6 +124,17 @@ public class PossessiveKeyMappings {
                 }
                 default -> playBadAttemptToPossess(entity);
             }
+        }
+    }
+
+    private static boolean isFreecamEnabled() {
+        if (!FabricLoader.getInstance().isModLoaded("freecam")) {
+            return false;
+        }
+        try {
+            return (boolean) Class.forName("net.xolt.freecam.Freecam").getMethod("isEnabled").invoke(null);
+        } catch (ReflectiveOperationException e) {
+            return false;
         }
     }
 
