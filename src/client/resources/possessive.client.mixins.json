@@ -8,6 +8,7 @@
     "FreecamCompatMixin",
     "GameRendererMixin",
     "GuiMixin",
+    "GuiScreenMixin",
     "FirstPersonHandsAndItemsMixin",
     "LevelExtractorMixin",
     "LevelRendererMixin",

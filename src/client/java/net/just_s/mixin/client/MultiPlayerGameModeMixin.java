@@ -40,18 +40,7 @@ public class MultiPlayerGameModeMixin {
     }
 
     @Inject(method = "interact", at = @At("HEAD"), cancellable = true)
-    private void possessive$onInteract(Player player, Entity entity, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
-        if (PossessiveModClient.cameraHandler.isEnabled()) {
-            cir.setReturnValue(
-                    PossessiveModClient.cameraHandler.getCamera().onInteract(
-                            player, entity, hand
-                    )
-            );
-        }
-    }
-
-    @Inject(method = "interactAt", at = @At("HEAD"), cancellable = true)
-    private void possessive$onInteractAt(Player player, Entity entity, EntityHitResult hitResult, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
+    private void possessive$onInteract(Player player, Entity entity, EntityHitResult hitResult, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         if (PossessiveModClient.cameraHandler.isEnabled()) {
             cir.setReturnValue(
                     PossessiveModClient.cameraHandler.getCamera().onInteractAt(

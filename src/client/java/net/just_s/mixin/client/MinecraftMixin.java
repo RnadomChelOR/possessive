@@ -21,7 +21,7 @@ public class MinecraftMixin {
         }
     }
 
-    @Inject(method = "pickBlock", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "pickBlockOrEntity", at = @At("HEAD"), cancellable = true)
     private void possessive$onPickBlock(CallbackInfo ci) {
         if (PossessiveModClient.cameraHandler.isEnabled()) {
             PossessiveModClient.cameraHandler.getCamera().onPickBlock();
@@ -35,14 +35,6 @@ public class MinecraftMixin {
             PossessiveModClient.cameraHandler.getCamera().onContinueAttack();
             ci.cancel();
         }
-    }
-
-    @ModifyVariable(method = "setScreen", at = @At(value = "HEAD"))
-    private Screen possessive$onSetScreen(Screen value) {
-        if (PossessiveModClient.cameraHandler.isEnabled()) {
-            return PossessiveModClient.cameraHandler.getCamera().onSetScreen(value);
-        }
-        return value;
     }
 
     @ModifyConstant(method = "handleKeybinds", constant = @Constant(intValue = 9))
