@@ -171,7 +171,7 @@ public class PossessiveKeyMappings {
             );
         }
         camera.playSound(soundEvent, volume, pitch);
-        Minecraft.getInstance().gui.setOverlayMessage(Component.translatable(translatable), false);
+        Minecraft.getInstance().gui.hud.setOverlayMessage(Component.translatable(translatable), false);
     }
 
     private static void savePoseKeyPress(Minecraft client) {
@@ -196,7 +196,7 @@ public class PossessiveKeyMappings {
             }
             if (compoundTag.contains("Pose")) {
                 camera.savePose(compoundTag.getCompoundOrEmpty("Pose"));
-                Minecraft.getInstance().gui.setOverlayMessage(Component.translatable("possessive.message.save_pose"), false);
+                Minecraft.getInstance().gui.hud.setOverlayMessage(Component.translatable("possessive.message.save_pose"), false);
                 camera.playSound(SoundEvents.ARMOR_STAND_PLACE, 0.5f, 1.2f);
             }
         }
@@ -217,7 +217,7 @@ public class PossessiveKeyMappings {
 
         while (loadPoseKeyMapping.consumeClick()) {
             camera.applySavedPose();
-            Minecraft.getInstance().gui.setOverlayMessage(Component.translatable("possessive.message.load_pose"), false);
+            Minecraft.getInstance().gui.hud.setOverlayMessage(Component.translatable("possessive.message.load_pose"), false);
             camera.playSound(SoundEvents.ARMOR_STAND_HIT, 0.5f, 1.2f);
         }
     }
