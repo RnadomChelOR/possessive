@@ -3,6 +3,7 @@
 cd "$GITHUB_WORKSPACE"
 mkdir -p /tmp/ci-out
 cp /tmp/build.log /tmp/ci-out/build.log
+cp build/libs/*.jar /tmp/ci-out/ 2>/dev/null || true
 JARS=$(find "$HOME/.gradle/caches" .gradle -name '*.jar' 2>/dev/null | grep -Ei 'minecraft|armorposer|fabric' | grep -v sources)
 echo "$JARS" > /tmp/ci-out/jars.txt
 for j in $JARS; do unzip -Z1 "$j" '*.class' 2>/dev/null; done | grep -E '^(net/minecraft|com/mojang/blaze3d|com/mrbysco|net/fabricmc/fabric/api/client)' | sed 's/\.class$//' | sort -u > /tmp/ci-out/classes.txt
